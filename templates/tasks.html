@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | TaskFlow</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-bg"></div>
+
+<div class="app-shell">
+
+<aside class="sidebar">
+
+<div class="logo-section">
+<div class="logo-circle"><i class="fa-solid fa-layer-group"></i></div>
+<div>
+<h2>TaskFlow</h2>
+<span>Admin Dashboard</span>
+</div>
+</div>
+
+<nav class="sidebar-nav">
+
+<a href="{{ url_for('tasks_page') }}" class="nav-item active">
+<i class="fa-solid fa-list-check"></i>
+<span>Tasks</span>
+</a>
+
+<a href="#">
+<i class="fa-solid fa-chart-simple"></i>
+<span>Analytics</span>
+</a>
+
+<a href="#">
+<i class="fa-solid fa-users"></i>
+<span>Employees</span>
+</a>
+
+<a href="#">
+<i class="fa-solid fa-gear"></i>
+<span>Settings</span>
+</a>
+
+</nav>
+
+<div class="sidebar-footer">
+
+<div class="admin-card">
+
+<div class="avatar">
+{{ username[:2].upper() }}
+</div>
+
+<div>
+<h4>{{ username }}</h4>
+<p>Administrator</p>
+</div>
+
+</div>
+
+<a class="logout-btn" href="{{ url_for('logout') }}">
+<i class="fa-solid fa-right-from-bracket"></i>
+Logout
+</a>
+
+</div>
+
+</aside>
+
+<main class="main-content">
+
+<header class="topbar">
+
+<div>
+<h1>Welcome back, {{ username }} 👋</h1>
+<p>Manage employee tasks from one place.</p>
+</div>
+
+<div class="top-actions">
+
+<div class="search-box">
+<i class="fa-solid fa-magnifying-glass"></i>
+<input type="text" placeholder="Search tasks...">
+</div>
+
+<button id="openModalBtn" class="primary-btn">
+<i class="fa-solid fa-plus"></i>
+New Task
+</button>
+
+</div>
+
+</header>
+
+<div id="messageBox" class="alert" style="display:none;"></div>
+
+<section class="stats-grid">
+
+<div class="dashboard-card blue">
+<i class="fa-solid fa-list-check"></i>
+<h3>Total Tasks</h3>
+<h2 id="statTotal">0</h2>
+</div>
+
+<div class="dashboard-card yellow">
+<i class="fa-solid fa-hourglass-half"></i>
+<h3>Pending</h3>
+<h2 id="statPending">0</h2>
+</div>
+
+<div class="dashboard-card green">
+<i class="fa-solid fa-circle-check"></i>
+<h3>Completed</h3>
+<h2 id="statDone">0</h2>
+</div>
+
+<div class="dashboard-card purple">
+<i class="fa-solid fa-bolt"></i>
+<h3>Productivity</h3>
+<h2><span id="productivity">100</span>%</h2>
+</div>
+
+</section>
+
+<section class="table-card">
+
+<div class="table-header">
+<h2><i class="fa-solid fa-table-list"></i> Employee Tasks</h2>
+</div>
+
+<div class="table-responsive">
+
+<table class="task-table">
+
+<thead>
+<tr>
+<th>Employee</th>
+<th>Task</th>
+<th>Status</th>
+<th>Created</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="taskTableBody">
+</tbody>
+
+</table>
+
+<p id="emptyState" style="display:none;">No tasks available.</p>
+
+</div>
+
+</section>
+
+</main>
+
+</div>
+
+<div id="taskModal" class="modal-overlay" style="display:none;">
+
+<div class="modal-box modern">
+
+<div class="modal-header">
+<h2 id="modalTitle">Create New Task</h2>
+<button id="cancelModalBtn" class="close-btn">
+<i class="fa-solid fa-xmark"></i>
+</button>
+</div>
+
+<form id="taskForm">
+
+<input type="hidden" id="task_id">
+
+<div class="grid">
+
+<div class="form-group">
+<label>Employee ID</label>
+<input id="employee_id" name="employee_id" type="text" placeholder="EMP-101" required>
+</div>
+
+<div class="form-group">
+<label>Employee Name</label>
+<input id="employee_name" name="employee_name" type="text" placeholder="John Doe" required>
+</div>
+
+</div>
+
+<div class="form-group">
+<label>Task Title</label>
+<input id="task_title" name="task_title" type="text" placeholder="Build Dashboard UI" required>
+</div>
+
+<div class="form-group">
+<label>Status</label>
+<select id="completed" name="completed">
+<option value="No">Pending</option>
+<option value="Yes">Completed</option>
+</select>
+</div>
+
+<div class="modal-actions">
+<button type="button" id="cancelModalBtn2" class="secondary-btn">Cancel</button>
+<button type="submit" id="saveTaskBtn" class="primary-btn">
+<i class="fa-solid fa-floppy-disk"></i>
+Save Task
+</button>
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+<script>
+document.getElementById("cancelModalBtn2").onclick=()=>document.getElementById("cancelModalBtn").click();
+</script>
+
+</body>
+</html>
