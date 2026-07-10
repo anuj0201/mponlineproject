@@ -24,7 +24,7 @@ app.secret_key = "change-this-secret-key-in-production"  # needed for sessions
 DB_CONFIG = {
     "host": "localhost",
     "user": "root",
-    "password": "Anuj2005",
+    "password": "root",
     "database": "task_manager"
 }
 
